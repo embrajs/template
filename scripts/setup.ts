@@ -12,6 +12,8 @@ const repoName = (path.basename(repo, ".git") || path.basename(process.cwd())).t
 
 const isEmbra = author === "embrajs";
 
+const pagesOrigin = isEmbra ? "https://embra.js.org" : `https://${author}.github.io`;
+
 const pkgName = argv("name") || `@${isEmbra ? "embra" : author}/${repoName}`;
 
 const description = argv("description") || repoName;
@@ -38,6 +40,7 @@ const description = argv("description") || repoName;
   let readme = fs.readFileSync("README.template.md", "utf8");
   readme = readme.replaceAll("{{pkgName}}", pkgName);
   readme = readme.replaceAll("{{author}}", author);
+  readme = readme.replaceAll("{{pagesOrigin}}", pagesOrigin);
   readme = readme.replaceAll("{{repoName}}", repoName);
   readme = readme.replaceAll("{{description}}", description);
   if (isEmbra) {
